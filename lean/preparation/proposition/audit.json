@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m equal to zero the divisor argument is one and the sum is one, agreeing with the source offset zero and first sequence value.",
+      "clause": "domain-and-divisor-sum",
+      "conclusion": "The local sum s represents exactly the source sum for the given m and supplies the quantity used in the concluding implication.",
+      "definitions": "The local variable n is the square of m plus one. The finite set n.divisors gives the positive divisor values of that positive integer, and the filter selects precisely the values in the Fibonacci sequence. The identity summand sums each selected divisor value.",
+      "dependencies": "The expression uses the standard natural-number Fibonacci function, positive natural divisors and finite-set summation provided by Mathlib.",
+      "hypotheses": "The definition applies unconditionally to every natural m. Its divisor argument is always at least one, so the positive divisor convention applies throughout.",
+      "nonvacuity": "Every square plus one has divisor one, which is a Fibonacci value. The filtered set is therefore nonempty for every natural m.",
+      "quantifiers": "The source sequence starts at index zero and the conjecture applies to each natural m. The universal natural binder covers exactly this domain.",
+      "scope_and_credit": "The square-plus-one divisor sum is the sequence defined by Michel Lagneau in the name and comments of OEIS A339621. The source explicitly counts divisor one once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both indices one and two yield the value one. The index zero yields zero, which is excluded by the positive-divisor definition and the positivity of the sum.",
+      "clause": "fibonacci-convention",
+      "conclusion": "Membership in the range of Nat.fib is exactly the required Fibonacci-value predicate on each divisor and on the sum.",
+      "definitions": "Mathlib Nat.fib uses zero and one as its initial values and the usual two-step Fibonacci recurrence, agreeing with the frozen assumptions and the OEIS Fibonacci sequence.",
+      "dependencies": "The sequence convention is the library definition Nat.fib, with ordinary natural addition and natural indices as imported by Mathlib.",
+      "hypotheses": "The underlying divisor argument is positive. Consequently a zero Fibonacci value cannot appear among the selected positive divisor values.",
+      "nonvacuity": "The Fibonacci value at index one equals one, so the divisor one of every positive divisor argument satisfies the filter.",
+      "quantifiers": "The sequence index ranges over the natural numbers. The filter requires existence of an index for each candidate divisor, and the final antecedent uses the same index domain.",
+      "scope_and_credit": "The standard Fibonacci sequence linked by the original OEIS entry is used consistently for the divisor definition and Lagneau’s even-index conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the divisor argument one the selected finite set is the singleton containing one. The repeated Fibonacci indices do not change this sum.",
+      "clause": "distinct-values",
+      "conclusion": "The sum over the filtered finite set counts the value one once, and also counts every other qualifying divisor value once.",
+      "definitions": "Finset elements are divisor values, with one element for each distinct value. The existential index condition selects that value once even when several indices yield it.",
+      "dependencies": "Mathlib finite sets represent distinct elements, and Finset.sum with the identity summand adds the values of the filtered elements.",
+      "hypotheses": "The source requires distinct positive Fibonacci divisor values, including one exactly once. The positive divisor set and value-based filter enforce both conditions.",
+      "nonvacuity": "The divisor one is always selected, so the sum is positive even for a divisor argument having no further positive Fibonacci divisors.",
+      "quantifiers": "For each natural input, the filter is a predicate on each divisor value. The existential index is used to decide inclusion of the value.",
+      "scope_and_credit": "The first OEIS comment explicitly states that the divisor one is counted once. This convention is essential to the full conjecture attributed to Lagneau.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sum equal to one admits the even index two despite also having index one. Since the sum is positive, requiring q to be positive preserves membership in the source even-indexed subsequence even if index zero is listed.",
+      "clause": "even-index-implication",
+      "conclusion": "The goal asserts existence of an even-index representation of the sum. The coefficient two multiplies the index q, and positivity of q enforces the positive even-index subsequence.",
+      "definitions": "The same finite divisor sum s appears on both sides of the implication, and Nat.fib applied to twice q expresses the even-indexed Fibonacci subsequence.",
+      "dependencies": "The proposition uses Mathlib natural divisors, finite-set summation and Nat.fib. The fixed dossier cites Carlitz’s Theorem Two for a literature-level implication, while a Lean proof has yet to be supplied.",
+      "hypotheses": "The sole additional condition for the conclusion is that the sum equals a Fibonacci value. There is no primality or restriction on the natural input in the source conjecture.",
+      "nonvacuity": "At m equal to zero the antecedent holds because the sum is one, and q equal to one supplies the requested even-index representation. At m equal to three the source example gives sum eight.",
+      "quantifiers": "For every natural m, the antecedent is existential over a natural Fibonacci index. The consequent is existential over a positive natural q, equivalent to an integer q at least one.",
+      "scope_and_credit": "This is exactly the forward implication in the OEIS conjecture attributed to Michel Lagneau. The adjacent OEIS comment records initial least-index values and does not pose an independent converse or surjectivity question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d2138a90a39b5bde78a0250f88e366d41d59f82215a16abb8462949e32e9fbf",
+  "repository": "lean4human/L4H-20261211-162500-2A31-FibonacciDivisorSumsOfSquaresPlusOneHaveEvenIndex",
+  "reviewer_operation": "site-review-USemf-ny3dQR7TmZgBf-nCMqmifbtKFhz-6vr5B3EHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original OEIS name, first comment, conjecture paragraph and offset zero identify the domain, Fibonacci divisor set with the duplicated value one counted once, and the exact conditional membership in the even-indexed Fibonacci subsequence. The source example at input three confirms the divisor-sum convention. The frozen manuscript and Lean target implement each definition, the universal input and the existential positive even-index conclusion. A zero index cannot be required because the sum includes one. Both decoded translations have the same mathematical content. The subsequent comment records initial values of a least-index sequence and supplies no independent conjecture. The dossier records Carlitz’s antecedent representation classification as literature credit, with the original A339621 question attributed to Lagneau.",
+  "source_digest": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac",
+  "target_id": "proposition"
+}
