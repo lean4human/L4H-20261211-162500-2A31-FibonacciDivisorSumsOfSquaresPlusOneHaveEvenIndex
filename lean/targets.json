@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-162500-2A31-FibonacciDivisorSumsOfSquaresPlusOneHaveEvenIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each $m\\in\\mathbb{N}$, let $S(m)$ be the sum of the distinct positive Fibonacci numbers that divide $m^2+1$. Prove that if $S(m)$ is a Fibonacci number, then $S(m)=F_{2q}$ for some integer $q\\ge 1$.",
+          "title": "Lagneau’s conjecture on even indices of Fibonacci divisor sums",
+          "value": "The result restricts the Fibonacci values that can occur as these divisor sums to the even-indexed subsequence."
+        },
+        "zh": {
+          "statement": "对每个 $m\\in\\mathbb{N}$，令 $S(m)$ 为整除 $m^2+1$ 的所有互不相同的正斐波那契数之和。证明若 $S(m)$ 是斐波那契数，则存在整数 $q\\ge 1$，使得 $S(m)=F_{2q}$。",
+          "title": "拉尼奥关于斐波那契约数和具有偶数下标的猜想",
+          "value": "这个结论将可能作为这种约数和出现的斐波那契数限制在偶数下标子数列内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Lagneau"
+        ],
+        "locator": "OEIS entry A339621, Comments, paragraph beginning with Conjecture",
+        "path": "README.md",
+        "prior_credit": "Leonard Carlitz’s Theorem Two in Fibonacci Representations classifies sums of distinct Fibonacci numbers. The conjecture follows from the representations that contain one.",
+        "revision": "ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
+        "sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac"
+      },
+      "state": "preparing",
+      "target_digest": "acf4205d2673d1e78438108a572e0ee33d03278c224a819663e96037883f61bb"
+    }
+  }
 }
