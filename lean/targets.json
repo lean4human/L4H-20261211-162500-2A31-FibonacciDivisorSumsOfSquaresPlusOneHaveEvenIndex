@@ -24,6 +24,30 @@
           "value": "这个结论将可能作为这种约数和出现的斐波那契数限制在偶数下标子数列内。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset zero is retained. The square plus one is positive at every input, and the sum one has the positive even index two.",
+        "correspondence": {
+          "conclusion": "An even positive index exists for the Fibonacci value of that sum, which expresses membership in the positive part of OEIS A001906.",
+          "correspondence": "The frozen Lean target matches the natural domain, positive divisor set, distinct value semantics, Fibonacci sequence and conditional even-index existence of the source statement. Both decoded language statements and assumptions agree.",
+          "definitions": "The input is a natural number, the divisor argument is its square plus one, and the finite set of positive divisors is filtered by the standard Fibonacci value predicate.",
+          "hypotheses": "For each such input the conclusion is conditional only on the finite divisor sum being a Fibonacci value.",
+          "reviewer": "site-review-USemf-ny3dQR7TmZgBf-nCMqmifbtKFhz-6vr5B3EHw",
+          "scope": "This is the full original A339621 conjecture. Carlitz’s classification is cited through the fixed dossier as earlier literature, while the adjacent comment gives sample least indices and poses no independent question.",
+          "source_statement": "OEIS A339621 original Comments paragraph beginning with Conjecture, together with the preceding Fibonacci divisor definition and the sequence offset zero, identifies the full proposition."
+        },
+        "dependencies": "Only Mathlib natural Fibonacci numbers, divisors and finite sets occur in the target. The cited literature classification is recorded in the fixed dossier and no Lean theorem for this conjecture is registered there.",
+        "domains": "All inputs and Fibonacci indices use natural numbers. The positive integer parameter in the conclusion is equivalently a natural number greater than zero.",
+        "evidence": {
+          "audit_sha256": "ba377c281a852c315377c1876feacfdfd108aaa0427bbcc959f9da3ec60156b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d2138a90a39b5bde78a0250f88e366d41d59f82215a16abb8462949e32e9fbf"
+        },
+        "nonvacuity": "Divisor one occurs in every filtered set. The source initial value one and example value eight at input three show that the antecedent can hold.",
+        "preparer": "site-publication-ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
+        "reviewer": "site-review-USemf-ny3dQR7TmZgBf-nCMqmifbtKFhz-6vr5B3EHw",
+        "source_sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac",
+        "target_digest": "acf4205d2673d1e78438108a572e0ee33d03278c224a819663e96037883f61bb"
+      },
       "source": {
         "authors": [
           "Michel Lagneau"
@@ -34,7 +58,7 @@
         "revision": "ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
         "sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acf4205d2673d1e78438108a572e0ee33d03278c224a819663e96037883f61bb"
     }
   }

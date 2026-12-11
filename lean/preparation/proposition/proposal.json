@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $m\\in\\mathbb{N}$, let $S(m)$ be the sum of the distinct positive Fibonacci numbers that divide $m^2+1$.",
+      "id": "domain-and-divisor-sum",
+      "lean_fragment": "∀ m : ℕ,\n    let n := m ^ 2 + 1\n    let s := Finset.sum (n.divisors.filter (fun d => ∃ r : ℕ, Nat.fib r = d)) id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\mathbb{N}=\\{0,1,2,\\ldots\\}$ and the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{r+2}=F_{r+1}+F_r$.",
+      "id": "fibonacci-convention",
+      "lean_fragment": "fun d => ∃ r : ℕ, Nat.fib r = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each divisor value once. In particular, the value $1=F_1=F_2$ contributes once.",
+      "id": "distinct-values",
+      "lean_fragment": "Finset.sum (n.divisors.filter (fun d => ∃ r : ℕ, Nat.fib r = d)) id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that if $S(m)$ is a Fibonacci number, then $S(m)=F_{2q}$ for some integer $q\\ge 1$.",
+      "id": "even-index-implication",
+      "lean_fragment": "(∃ r : ℕ, s = Nat.fib r) → ∃ q : ℕ, 0 < q ∧ s = Nat.fib (2 * q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition captures the entire conditional conjecture, including zero as a natural input and counting the divisor one only once. The fixed research dossier identifies Carlitz’s classification of representations into distinct Fibonacci values as a written route to the conclusion.",
+      "credit": "Michel Lagneau is credited for OEIS entry A339621 on December 10, 2020. The fixed dossier credits Leonard Carlitz’s Theorem Two in Fibonacci Representations, published in 1968, for the classification that implies the conjecture. Chow and Slattery’s 2021 paper is cited for the representation count.",
+      "motivation": "Lagneau’s OEIS entry asks which Fibonacci values may occur as sums of the distinct positive Fibonacci divisors of a square plus one. The question concerns membership in the even-indexed Fibonacci subsequence whenever the sum is itself a Fibonacci value.",
+      "statement": "For each $m\\in\\mathbb{N}$, let $S(m)$ be the sum of the distinct positive Fibonacci numbers that divide $m^2+1$. Prove that if $S(m)$ is a Fibonacci number, then $S(m)=F_{2q}$ for some integer $q\\ge 1$.",
+      "title": "Lagneau’s conjecture on even indices of Fibonacci divisor sums"
+    },
+    "zh": {
+      "contribution": "本命题完整表达原猜想的条件蕴含关系，包含自然数零的情形，并将数值一作为约数只计一次。固定研究档案将卡利茨对互异斐波那契数之和的表示分类列为书面解答依据。",
+      "credit": "原猜想见署名米歇尔·拉尼奥、日期为二零二零年十二月十日的整数数列在线百科全书条目 A339621。固定档案将相关表示分类归功于伦纳德·卡利茨一九六八年的《斐波那契表示》定理二，并引述周和斯莱特里二零二一年论文中的表示计数公式。",
+      "motivation": "拉尼奥的整数数列在线百科全书条目研究平方加一的互异正斐波那契约数值之和，询问当这个和本身是斐波那契数时，是否必属于偶数下标的斐波那契子数列。",
+      "statement": "对每个 $m\\in\\mathbb{N}$，令 $S(m)$ 为整除 $m^2+1$ 的所有互不相同的正斐波那契数之和。证明若 $S(m)$ 是斐波那契数，则存在整数 $q\\ge 1$，使得 $S(m)=F_{2q}$。",
+      "title": "拉尼奥关于斐波那契约数和具有偶数下标的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-162500-2A31-FibonacciDivisorSumsOfSquaresPlusOneHaveEvenIndex",
+  "review_scope": {
+    "boundary_cases": "The source offset zero is retained. The square plus one is positive at every input, and the sum one has the positive even index two.",
+    "correspondence": {
+      "conclusion": "An even positive index exists for the Fibonacci value of that sum, which expresses membership in the positive part of OEIS A001906.",
+      "correspondence": "The frozen Lean target matches the natural domain, positive divisor set, distinct value semantics, Fibonacci sequence and conditional even-index existence of the source statement. Both decoded language statements and assumptions agree.",
+      "definitions": "The input is a natural number, the divisor argument is its square plus one, and the finite set of positive divisors is filtered by the standard Fibonacci value predicate.",
+      "hypotheses": "For each such input the conclusion is conditional only on the finite divisor sum being a Fibonacci value.",
+      "reviewer": "site-review-USemf-ny3dQR7TmZgBf-nCMqmifbtKFhz-6vr5B3EHw",
+      "scope": "This is the full original A339621 conjecture. Carlitz’s classification is cited through the fixed dossier as earlier literature, while the adjacent comment gives sample least indices and poses no independent question.",
+      "source_statement": "OEIS A339621 original Comments paragraph beginning with Conjecture, together with the preceding Fibonacci divisor definition and the sequence offset zero, identifies the full proposition."
+    },
+    "dependencies": "Only Mathlib natural Fibonacci numbers, divisors and finite sets occur in the target. The cited literature classification is recorded in the fixed dossier and no Lean theorem for this conjecture is registered there.",
+    "domains": "All inputs and Fibonacci indices use natural numbers. The positive integer parameter in the conclusion is equivalently a natural number greater than zero.",
+    "nonvacuity": "Divisor one occurs in every filtered set. The source initial value one and example value eight at input three show that the antecedent can hold.",
+    "preparer": "site-publication-ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
+    "reviewer": "site-review-USemf-ny3dQR7TmZgBf-nCMqmifbtKFhz-6vr5B3EHw",
+    "source_sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac",
+    "target_digest": "acf4205d2673d1e78438108a572e0ee33d03278c224a819663e96037883f61bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Lagneau"
+    ],
+    "locator": "OEIS entry A339621, Comments, paragraph beginning with Conjecture",
+    "path": "README.md",
+    "prior_credit": "Leonard Carlitz’s Theorem Two in Fibonacci Representations classifies sums of distinct Fibonacci numbers. The conjecture follows from the representations that contain one.",
+    "revision": "ff2bdefb721cc6d0e7d127e3bbdcbac6d4d8b3f7",
+    "sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac"
+  },
+  "source_digest": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac",
+  "sources": {
+    "README.md": {
+      "sha256": "fffccf57c8277ef4b741ee95889a21d6994d3252e46171b4d2aa03901af26aac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ m : ℕ,\n    let n := m ^ 2 + 1\n    let s := Finset.sum (n.divisors.filter (fun d => ∃ r : ℕ, Nat.fib r = d)) id\n    (∃ r : ℕ, s = Nat.fib r) → ∃ q : ℕ, 0 < q ∧ s = Nat.fib (2 * q)\n",
+    "state": "preparing",
+    "target_digest": "acf4205d2673d1e78438108a572e0ee33d03278c224a819663e96037883f61bb"
+  },
+  "target_id": "proposition"
+}
